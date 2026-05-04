@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRACAR MOTORS | The Hyper-Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Outfit:wght@100;300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Canvas para o Motor 3D de Partículas -->
+    <canvas id="vortex-canvas"></canvas>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">BRACAR<span>.</span></div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#galeria">GALERIA</a></li>
+                    <li><a href="#sobre">HERITAGE</a></li>
+                    <li><a href="#contato" class="btn-contact">ADQUIRIR AGORA</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2 class="reveal-up">LIMITLESS ENGINEERING</h2>
+                <h1 class="glitch-text">BEYOND LUXURY</h1>
+                <p>Onde o asfalto encontra a perfeição digital.</p>
+                <div class="scroll-indicator">
+                    <div class="mouse"></div>
+                    <span>EXPLORE</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="gallery">
+            <div class="container">
+                <div class="filter-controls">
+                    <button class="active" data-filter="all">ALL ASSETS</button>
+                    <button data-filter="hypercar">HYPERCARS</button>
+                    <button data-filter="suv">ELITE SUV</button>
+                </div>
+                
+                <div class="car-grid" id="car-display">
+                    <!-- Gerado dinamicamente -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Overlay de Detalhes -->
+    <div id="modal-overlay" class="modal">
+        <div class="modal-window">
+            <button class="close-modal">&times;</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

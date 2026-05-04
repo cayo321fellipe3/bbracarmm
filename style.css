@@ -1,0 +1,74 @@
+:root {
+    --primary: #ffffff;
+    --accent: #00f2ff; /* Azul Neon Cyber */
+    --bg: #000000;
+    --font-title: 'Syncopate', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: crosshair;
+}
+
+#vortex-canvas {
+    position: fixed; top: 0; left: 0; z-index: -1;
+}
+
+.container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+/* Navbar */
+header {
+    position: fixed; width: 100%; padding: 40px 0; z-index: 100;
+    backdrop-filter: blur(5px); border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.navbar { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: var(--font-title); font-size: 2rem; font-weight: 700; }
+.logo span { color: var(--accent); }
+
+.nav-links { display: flex; list-style: none; gap: 40px; align-items: center; }
+.nav-links a { color: #888; text-decoration: none; font-size: 0.7rem; letter-spacing: 3px; transition: 0.3s; }
+.nav-links a:hover { color: #fff; text-shadow: 0 0 10px var(--accent); }
+
+/* Hero */
+.hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.hero h2 { font-size: 1rem; letter-spacing: 12px; color: #555; margin-bottom: 20px; }
+.hero h1 { font-family: var(--font-title); font-size: 6vw; letter-spacing: -2px; line-height: 1; }
+
+/* Gallery */
+.gallery { padding: 150px 0; }
+.filter-controls { margin-bottom: 50px; display: flex; gap: 20px; }
+.filter-controls button {
+    background: transparent; border: 1px solid #333; color: #fff; padding: 10px 25px;
+    cursor: pointer; font-size: 0.7rem; letter-spacing: 2px; transition: 0.4s;
+}
+.filter-controls button.active { border-color: var(--accent); box-shadow: 0 0 15px var(--accent); }
+
+/* Car Cards */
+.car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 40px; }
+
+.car-card {
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
+    padding: 20px; position: relative; overflow: hidden; transition: 0.5s;
+}
+.car-card:hover { transform: scale(1.02); background: rgba(255,255,255,0.05); border-color: var(--accent); }
+
+.car-card img { width: 100%; height: 280px; object-fit: cover; filter: brightness(0.8); transition: 0.8s; }
+.car-card:hover img { filter: brightness(1.1); }
+
+.car-info { margin-top: 25px; }
+.car-info h3 { font-family: var(--font-title); font-size: 1.2rem; }
+.car-info .price { color: var(--accent); font-size: 1.5rem; font-weight: 600; margin-top: 10px; }
+
+/* Modal */
+.modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.98); z-index: 1000; padding: 100px;
+}
+.modal-window { max-width: 1000px; margin: 0 auto; color: #fff; position: relative; }
+.close-modal { position: absolute; right: 0; top: -50px; background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer; }
